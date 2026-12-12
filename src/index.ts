@@ -5,6 +5,8 @@ const allowedOrigins = new Set([
   'https://um-calendar-frontend.pages.dev',
   'https://umcalendar.com',
 ]);
+// Branch and commit previews of the frontend; only its own Pages project can create these names.
+const previewOrigin = /^https:\/\/[a-z0-9-]+\.um-calendar-frontend\.pages\.dev$/;
 
 export default {
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
@@ -40,7 +42,7 @@ export default {
     const origin = request.headers.get('Origin');
     const headers = new Headers({ Vary: 'Origin' });
     if (origin) {
-      if (!allowedOrigins.has(origin)) return new Response(null, { status: 403, headers });
+      if (!allowedOrigins.has(origin) && !previewOrigin.test(origin)) return new Response(null, { status: 403, headers });
       headers.set('Access-Control-Allow-Origin', origin);
       headers.set('Access-Control-Allow-Methods', 'GET, OPTIONS');
       headers.set('Access-Control-Allow-Headers', 'Content-Type');

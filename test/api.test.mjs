@@ -14,6 +14,18 @@ test('health, CORS, methods, and unknown routes', async () => {
     assert.equal((await mf.dispatchFetch('https://api.example/health', {
       headers: { Origin: 'https://untrusted.example' },
     })).status, 403);
+    for (const [origin, status] of [
+      ['https://feature-x.um-calendar-frontend.pages.dev', 200],
+      ['http://feature-x.um-calendar-frontend.pages.dev', 403],
+      ['https://um-calendar-frontend.pages.dev.evil.example', 403],
+      ['https://feature-x.um-calendar-frontend.pages.dev.evil.example', 403],
+      ['https://evil-um-calendar-frontend.pages.dev', 403],
+      ['https://other.pages.dev', 403],
+    ]) {
+      const response = await mf.dispatchFetch('https://api.example/health', { headers: { Origin: origin } });
+      assert.equal(response.status, status, origin);
+      assert.equal(response.headers.get('Access-Control-Allow-Origin'), status === 200 ? origin : null);
+    }
     assert.equal((await mf.dispatchFetch('https://api.example/health', { method: 'POST' })).status, 405);
     assert.equal((await mf.dispatchFetch('https://api.example/missing')).status, 404);
     assert.equal((await mf.dispatchFetch('https://api.example/data/names', {
