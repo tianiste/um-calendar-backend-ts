@@ -4,8 +4,6 @@ import { calendarNames, syncCatalog, type Env } from './catalog';
 const allowedOrigins = new Set([
   'https://um-calendar-frontend.pages.dev',
   'https://umcalendar.com',
-  // Cloudflare Pages preview of the frontend's feature/mobile-ux branch; remove once it is merged.
-  'https://feature-mobile-ux.um-calendar-frontend.pages.dev',
 ]);
 
 export default {

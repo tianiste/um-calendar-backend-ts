@@ -12,7 +12,7 @@ TypeScript port of `../backend-go`, using one Cloudflare Worker and D1. No runti
 | `GET /data/names` | Sorted JSON filenames, including `.ics` |
 | `GET /data/cal/:name` | Raw `text/calendar; charset=utf-8`; encode the filename with `encodeURIComponent` |
 
-CORS allows `https://um-calendar-frontend.pages.dev`, `https://umcalendar.com` and, temporarily, the `feature-mobile-ux` Pages preview. Unknown calendars return 404, upstream connection/invalid-content failures 502, and database failures 503. Upstream non-200 responses return 404. Rate-limited requests return 429.
+CORS allows `https://um-calendar-frontend.pages.dev` and `https://umcalendar.com`. Unknown calendars return 404, upstream connection/invalid-content failures 502, and database failures 503. Upstream non-200 responses return 404. Rate-limited requests return 429.
 
 ## Local development
 
